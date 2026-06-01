@@ -1,0 +1,6 @@
+{
+  "name": "Trade Journal",
+  "description": "Un journal de trading complet pour enregistrer et analyser vos positions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
