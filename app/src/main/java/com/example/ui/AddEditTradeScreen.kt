@@ -27,6 +27,11 @@ import coil.compose.AsyncImage
 import com.example.data.Trade
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.background
 import java.util.Date
 import java.util.Locale
 
@@ -49,6 +54,7 @@ fun AddEditTradeScreen(
     var strategy by remember { mutableStateOf("") }
     var isValidated by remember { mutableStateOf(false) }
     var images by remember { mutableStateOf<List<String>>(emptyList()) }
+    var selectedImageUri by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(tradeId) {
         if (tradeId != -1) {
@@ -232,7 +238,7 @@ fun AddEditTradeScreen(
                             modifier = Modifier
                                 .size(120.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .clickable { /* Maybe view full size in future */ },
+                                .clickable { selectedImageUri = imageUri },
                             contentScale = ContentScale.Crop
                         )
                     }
@@ -250,6 +256,38 @@ fun AddEditTradeScreen(
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) {
                     Text("Delete Trade")
+                }
+            }
+        }
+    }
+
+    if (selectedImageUri != null) {
+        Dialog(
+            onDismissRequest = { selectedImageUri = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+            ) {
+                AsyncImage(
+                    model = Uri.parse(selectedImageUri),
+                    contentDescription = "Full Screen Chart Image",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
+                )
+                IconButton(
+                    onClick = { selectedImageUri = null },
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(16.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Close full screen",
+                        tint = Color.White
+                    )
                 }
             }
         }
